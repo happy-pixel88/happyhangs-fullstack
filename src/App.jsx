@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import MainLayout from './components/layout/MainLayout'
 import { CartProvider } from './context/CartContext'
@@ -21,15 +21,30 @@ import LegalNotice from './pages/LegalNotice'
 
 export default function App() {
   const location = useLocation()
+  const isInitialMount = useRef(true)
 
-  // Dynamic Meta Pixel PageView tracking + AutoConfig Override
+  // Synchronously reset scroll position before browser paint on mobile & desktop
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+  }, [location.pathname])
+
+  // Dynamic Meta Pixel PageView tracking on subsequent SPA route changes
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false
+      return
+    }
+
     if (window.fbq) {
-      // FORCE META PIXEL TO STOP DYNAMICALLY DIVIDING PKR VALUES BY 100
       window.fbq('set', 'autoConfig', false, '1746668106250727')
       window.fbq('track', 'PageView')
     }
-  }, [location])
+  }, [location.pathname, location.search])
 
   // Dynamically derive header categories straight from sectionsConfig.js
   const categories = homepageSections.map((s, index) => {
