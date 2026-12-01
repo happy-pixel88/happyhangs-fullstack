@@ -82,7 +82,7 @@ export default function HeroSection() {
       </div>
 
       {/* 2. Infinite Marquee Carousel Banner */}
-      <div className="bg-[#492100] text-black py-3 border-y border-[#d9ba84] overflow-hidden whitespace-nowrap flex select-none">
+      <div className="bg-[#492100] text-white py-3 border-y border-[#d9ba84] overflow-hidden whitespace-nowrap flex select-none">
         <div className="flex animate-marquee min-w-full shrink-0 items-center justify-around gap-8">
           {marqueeItems.concat(marqueeItems).map((text, idx) => (
             <React.Fragment key={idx}>

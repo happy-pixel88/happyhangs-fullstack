@@ -336,7 +336,7 @@ export default function MidPageFeature({ r2ImageUrl }) {
       })()}
 
       {/* MARQUEE CAROUSEL BANNER */}
-      <div className="w-full bg-[#f58c37] py-3.5 border-y border-black/10 overflow-hidden select-none">
+      <div className="w-full bg-[#492100] py-3.5 border-y border-black/10 overflow-hidden select-none">
         <div className="animate-marquee whitespace-nowrap flex items-center gap-8">
           {[...marqueeItems1, ...marqueeItems1].map((text, i) => (
             <div key={i} className="flex items-center gap-8 shrink-0">
