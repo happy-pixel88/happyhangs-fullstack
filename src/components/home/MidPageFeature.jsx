@@ -340,7 +340,7 @@ export default function MidPageFeature({ r2ImageUrl }) {
         <div className="animate-marquee whitespace-nowrap flex items-center gap-8">
           {[...marqueeItems1, ...marqueeItems1].map((text, i) => (
             <div key={i} className="flex items-center gap-8 shrink-0">
-              <span className="text-xs sm:text-sm font-bold tracking-[0.2em] text-gray-900 uppercase">
+              <span className="text-xs sm:text-sm font-bold tracking-[0.2em] text-white uppercase">
                 {text}
               </span>
               <span className="text-xs text-gray-700">|</span>
