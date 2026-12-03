@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 
 const ANNOUNCEMENTS = [
   "DELIVERING ACROSS PAKISTAN",
-  "11.11 sale is LIVE now!",
+  
   "FREE SHIPPING ON BUNDLE ORDERS"
  
 ]
